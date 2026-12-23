@@ -1,0 +1,290 @@
+.auth-lamp-stage {
+  --lamp-accent: #ffd58a;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: min(760px, calc(100vh - 190px));
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 18px 16px 54px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(108, 132, 190, 0.12), transparent 34rem),
+    linear-gradient(145deg, #0b1530, #111b35 58%, #10172b);
+  transition: background 900ms ease, border-color 900ms ease;
+}
+
+.auth-lamp-stage--signup {
+  --lamp-accent: #ffc98c;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(154, 115, 177, 0.14), transparent 34rem),
+    linear-gradient(145deg, #17132d, #211932 58%, #19172e);
+}
+
+.auth-lamp-stage.is-lit,
+.auth-lamp-stage--signup.is-lit {
+  border-color: rgba(255, 213, 138, 0.2);
+  background:
+    radial-gradient(ellipse at 50% 21%, rgba(102, 69, 37, 0.45), transparent 40rem),
+    linear-gradient(145deg, #100f1d, #181629 58%, #101523);
+}
+
+.auth-light-cone {
+  position: absolute;
+  z-index: -1;
+  top: 100px;
+  left: 50%;
+  width: min(100%, 950px);
+  height: 900px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.84);
+  transform-origin: 50% 0;
+  background:
+    radial-gradient(ellipse 42% 42% at 50% 1%, rgba(255, 229, 174, 0.42), transparent 90%),
+    linear-gradient(180deg, rgba(255, 204, 119, 0.16), rgba(255, 194, 104, 0.035) 48%, transparent 82%);
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+  filter: blur(14px);
+  transition: opacity 850ms ease, transform 1100ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.auth-lamp-stage.is-lit .auth-light-cone {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.auth-lamp {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 176px;
+  height: 111px;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 13px 10px rgba(0, 0, 0, 0.34));
+}
+
+.auth-lamp-ceiling {
+  width: 32px;
+  height: 7px;
+  border-radius: 50% 50% 2px 2px;
+  background: linear-gradient(90deg, #555c70, #b5b2a7 45%, #51576a);
+}
+
+.auth-lamp-wire {
+  width: 3px;
+  height: 26px;
+  background: linear-gradient(90deg, #596071, #b0ab9e 50%, #50576a);
+}
+
+.auth-lamp-cap {
+  z-index: 1;
+  width: 34px;
+  height: 12px;
+  margin-bottom: -1px;
+  border-radius: 5px 5px 1px 1px;
+  background: linear-gradient(90deg, #555b6b, #b7b2a5 48%, #555b6b);
+}
+
+.auth-lamp-shade {
+  position: relative;
+  width: 146px;
+  height: 57px;
+  overflow: hidden;
+  clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+  background: linear-gradient(110deg, #555a68, #a5a092 22%, #ded4ba 48%, #828071 76%, #404757);
+  transition: filter 850ms ease, background 850ms ease;
+}
+
+.auth-lamp-shade::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: linear-gradient(90deg, #4a5060, #e1d7c2 48%, #555b69);
+  content: "";
+}
+
+.auth-lamp-bulb {
+  position: absolute;
+  right: 0;
+  bottom: -19px;
+  left: 0;
+  width: 33px;
+  height: 35px;
+  margin: auto;
+  border-radius: 50%;
+  background: #e8dfc9;
+  box-shadow: 0 0 16px 8px rgba(255, 234, 189, 0.17);
+  transition: background 700ms ease, box-shadow 900ms ease;
+}
+
+.auth-lamp-rim {
+  width: 164px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #515767, #d3c8ae 50%, #4a5160);
+}
+
+.auth-lamp-stage.is-lit .auth-lamp-shade {
+  filter: brightness(1.2);
+}
+
+.auth-lamp-stage.is-lit .auth-lamp-bulb {
+  background: #fff3cb;
+  box-shadow:
+    0 0 20px 11px rgba(255, 230, 171, 0.76),
+    0 0 66px 30px rgba(255, 202, 110, 0.32);
+}
+
+.auth-pull-control {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 48px;
+  height: 113px;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.auth-pull-control:active {
+  cursor: grabbing;
+}
+
+.auth-pull-control:focus-visible {
+  border-radius: 24px;
+  outline: 2px solid var(--lamp-accent);
+  outline-offset: 3px;
+}
+
+.auth-pull-chain {
+  width: 3px;
+  height: 78px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #d3c9b2 0,
+    #d3c9b2 3px,
+    #707487 3px,
+    #707487 6px
+  );
+  box-shadow: 0 0 3px rgba(255, 232, 188, 0.28);
+  transform-origin: 50% 0;
+  transition: height 220ms cubic-bezier(0.2, 0.8, 0.3, 1), transform 220ms ease;
+}
+
+.auth-pull-bead {
+  width: 12px;
+  height: 17px;
+  margin-top: -1px;
+  border: 1px solid #e9d8b7;
+  border-radius: 50% 50% 55% 55%;
+  background: linear-gradient(110deg, #646b7a, #d6c7a6 48%, #72788a);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.42);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.auth-pull-control.is-pulling .auth-pull-chain {
+  height: 88px;
+}
+
+.auth-pull-control.is-pulling .auth-pull-bead {
+  transform: translateY(10px);
+}
+
+.auth-lamp-hint {
+  z-index: 1;
+  margin: -1px 0 0;
+  color: rgba(232, 223, 201, 0.62);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.auth-form-reveal {
+  z-index: 1;
+  width: min(100%, 600px);
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px);
+  visibility: hidden;
+  transition:
+    max-height 750ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    margin-top 650ms ease,
+    opacity 430ms ease,
+    transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    visibility 0s linear 750ms;
+}
+
+.auth-lamp-stage.is-lit .auth-form-reveal {
+  max-height: 1200px;
+  margin-top: 8px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+  transition:
+    max-height 900ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    margin-top 650ms ease,
+    opacity 520ms ease 160ms,
+    transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1) 100ms,
+    visibility 0s;
+}
+
+.auth-form-reveal-inner > div {
+  padding-top: 10px;
+  padding-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .auth-lamp-stage {
+    min-height: max(580px, calc(100vh - 150px));
+    padding: 24px 12px 36px;
+    border-radius: 20px;
+  }
+
+  .auth-lamp {
+    transform: scale(0.9);
+    transform-origin: top center;
+    margin-bottom: -10px;
+  }
+
+  .auth-light-cone {
+    top: 110px;
+    width: 120%;
+  }
+
+  .auth-form-reveal {
+    width: 100%;
+  }
+
+  .auth-form-reveal-inner > div {
+    padding-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-lamp-stage,
+  .auth-light-cone,
+  .auth-lamp-shade,
+  .auth-lamp-bulb,
+  .auth-pull-chain,
+  .auth-pull-bead,
+  .auth-form-reveal {
+    transition-duration: 0.01ms;
+  }
+}
